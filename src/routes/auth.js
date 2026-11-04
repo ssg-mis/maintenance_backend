@@ -111,7 +111,8 @@ router.post("/login", async (req, res, next) => {
       role: normalizedRole,
     };
 
-    const token = jwt.sign(userPayload, process.env.JWT_SECRET, { expiresIn: "7d" });
+    const jwtSecret = process.env.JWT_SECRET || "maintenance_secret_key";
+    const token = jwt.sign(userPayload, jwtSecret, { expiresIn: "7d" });
     console.log(`[AUTH-LOGIN] Success: User ID ${row.id} (${row.employee_code}) logged in as ${normalizedRole}`);
 
     res.json({
